@@ -344,7 +344,8 @@ h2,
 h3,
 h4,
 h5,
-h6 {
+h6,
+.nav-title {
   color: $header-color;
   font-family: $header-font;
   letter-spacing: 0.25em;
@@ -749,8 +750,17 @@ p:has(+ figcaption) {
 .title {
   font-size: 1.1em;
   width: 100%;
+  // single posts/pages title is <h1>; lists use <h2> -- same look for both
+  h1 {
+    font-size: 1.5em;
+    margin: 0.83em 0;
+  }
   @include for-laptop-up {
     width: 75%;
+    // pages have no .meta (date) column -- let the title use the full width
+    &:last-child {
+      width: 100%;
+    }
   }
 }
 
@@ -946,7 +956,7 @@ p:has(+ figcaption) {
       border-left: 0;
     }
   }
-  h1 {
+  h2 {
     font-size: 1em;
   }
 }
@@ -973,6 +983,9 @@ p:has(+ figcaption) {
 }
 
 .nav-title {
+  // <h1> on list pages, <div> elsewhere -- same look either way (h1 size from normalize.css)
+  font-size: 2em;
+  font-weight: bold;
   align-items: center;
   @include display-flex;
   flex-grow: 1;
@@ -1121,8 +1134,11 @@ p:has(+ figcaption) {
     @include for-desktop-up {
       border: 0;
     }
-    h2 {
+    // h3 in the sidebar's Recent Posts, h2 in search results
+    h2,
+    h3 {
       font-size: 0.7em;
+      margin: 0.83em 0;
     }
     time {
       font-family: $header-font;
@@ -1272,10 +1288,10 @@ p:has(+ figcaption) {
     width: 177px;
     right: -177px;
     padding: 1em;
-    h1 {
+    h2 {
       font-size: 0.9em;
     }
-    h1,
+    h2,
     a {
       margin: 0.25em 0.25em;
       @include for-tall {
@@ -1318,8 +1334,9 @@ p:has(+ figcaption) {
     opacity: 0.6;
   }
   header {
-    h1 {
+    h2 {
       font-size: 1.25em;
+      margin-top: 0.67em;
       margin-bottom: 0;
     }
   }
@@ -1336,8 +1353,9 @@ p:has(+ figcaption) {
 
 #site-sidebar {
   grid-area: sidebar;
-  header h1 {
+  header h2 {
     font-size: 1em;
+    margin: 0.67em 0;
   }
   > * {
     border-top: $primary-border;

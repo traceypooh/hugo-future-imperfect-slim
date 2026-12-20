@@ -6,7 +6,10 @@
 {{ end }}
 <header id="site-header">
   <nav id="site-nav">
-    <h1 class="nav-title">
+    {{/* The nav title is the page's <h1> only on list pages (home, sections, tags/x).
+         Single posts/pages have their own <h1> title; taxonomy pages (/tags/) have one in terms.html. */}}
+    {{ $navH1 := not (or .IsPage (eq .Kind "taxonomy")) }}
+    {{ if $navH1 }}<h1 class="nav-title">{{ else }}<div class="nav-title">{{ end }}
       <a href="{{ "/" | relLangURL }}" class="nav">
         {{ if or .IsHome (not .Site.Params.header.dynamicTitles) }}
           {{ .Site.Params.header.navbarTitle  | safeHTML }}
@@ -14,7 +17,7 @@
           {{ .Section | default .Title }}
         {{ end }}
       </a>
-    </h1>
+    {{ if $navH1 }}</h1>{{ else }}</div>{{ end }}
     <menu id="site-nav-menu" class="flyout-menu menu">
       {{ range .Site.Menus.main }}
         {{ if and (gt (len (findRE "fa[rsb]( fa-([a-z-]+))+" .Identifier)) 0) (not .Pre) }}
@@ -37,7 +40,7 @@
   {{ if .Site.Params.header.languageMenu }}{{ partial "language-menu" . }}{{ end }}
   {{ if .Site.Params.header.shareMenu }}
     <menu id="share-menu" class="flyout-menu menu">
-      <h1>Share Post</h1>
+      <h2>Share Post</h2>
       {{ partial "share-buttons" . }}
     </menu>
   {{ end }}

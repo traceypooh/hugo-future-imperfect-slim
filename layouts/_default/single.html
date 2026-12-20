@@ -1,6 +1,8 @@
 {{ define "main" }}
   <article>
     <div class="post single">
+      {{/* the post/page title is this page's one <h1> (header.html reads + clears the flag) */}}
+      {{ .Scratch.Set "h1" true }}
       {{ .Render "header" }}
       {{ if eq .Type "post"}}
       <div id="socnet-share">

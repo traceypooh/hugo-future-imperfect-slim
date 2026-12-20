@@ -2,13 +2,13 @@
   {{ if gt .Site.Params.sidebar.postAmount 0 }}
     <section id="recent-posts">
       <header>
-        <h1>Recent Posts</h1>
+        <h2>Recent Posts</h2>
       </header>
       {{ range first (.Site.Params.sidebar.postAmount | default 5) (where site.RegularPages "Type" "in" site.Params.mainSections) }}
       <article class="mini-post">
           {{ .Render "featured" }}
         <header>
-          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
           <time class="published" datetime="{{ .Date }}">{{ .Render "date" }}</time>
         </header>
       </article>
@@ -26,7 +26,7 @@
 
       <section id="categories">
         <header>
-          <h1><a href="{{ "categories" | relLangURL }}">{{ len .Site.Taxonomies.categories }} Categories</a></h1>
+          <h2><a href="{{ "categories" | relLangURL }}">{{ len .Site.Taxonomies.categories }} Categories</a></h2>
         </header>
         <ul>
           {{ $.Scratch.Set "categories" (cond .Site.Params.sidebar.categoriesByCount .Site.Taxonomies.categories.ByCount .Site.Taxonomies.categories.Alphabetical) }}
@@ -43,7 +43,7 @@
 
   <section id="tags" style="text-align:center">
     <header>
-      <h1><a href="{{ "tags" | relLangURL }}">Tags</a></h1>
+      <h2><a href="{{ "tags" | relLangURL }}">Tags</a></h2>
     </header>
     {{ if not (eq (len $.Site.Taxonomies.tags) 0) }}
       {{ $fontUnit := "rem" }}
@@ -73,7 +73,7 @@
   {{ if .Site.Params.sidebar.about }}
     <section id="mini-bio">
       <header>
-        <h1>About</h1>
+        <h2>About</h2>
       </header>
       <p>{{ .Site.Params.sidebar.about | safeHTML }}</p>
       <footer>
